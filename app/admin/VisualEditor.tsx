@@ -57,9 +57,11 @@ export default function VisualEditor({ items, save }: {
       setFrameReady(true);
 
       // Event delegation: catches text rendered after hydration and during client-side animations.
+      const FrameElement = doc.defaultView?.Element;
+      const FrameHTMLElement = doc.defaultView?.HTMLElement;
       const onDoubleClick = (event: MouseEvent) => {
         const target = event.target;
-        if (!(target instanceof Element)) return;
+        if (!FrameElement || !(target instanceof FrameElement)) return;
         const node = target.closest<HTMLElement>(editableSelector);
         if (!node || !root.contains(node) || node.closest(excludedSelector)) return;
         if (node.querySelector(editableSelector) || node.querySelector("svg") || !node.textContent?.trim()) return;
@@ -86,7 +88,7 @@ export default function VisualEditor({ items, save }: {
 
       const onInput = (event: Event) => {
         const target = event.target;
-        if (target instanceof HTMLElement && target.isContentEditable) {
+        if (FrameHTMLElement && target instanceof FrameHTMLElement && target.isContentEditable) {
           setValue(target.innerText);
         }
       };
@@ -104,7 +106,7 @@ export default function VisualEditor({ items, save }: {
 
       const onMouseOver = (event: MouseEvent) => {
         const target = event.target;
-        if (!(target instanceof Element)) return;
+        if ((!FrameElement || !(target instanceof FrameElement))) return;
         const node = target.closest<HTMLElement>(editableSelector);
         if (!node || !root.contains(node) || node.closest(excludedSelector) ||
             node.querySelector(editableSelector) || node.querySelector("svg") || !node.textContent?.trim()) return;
@@ -114,7 +116,7 @@ export default function VisualEditor({ items, save }: {
       };
       const onMouseOut = (event: MouseEvent) => {
         const target = event.target;
-        if (!(target instanceof HTMLElement)) return;
+        if ((!FrameHTMLElement || !(target instanceof FrameHTMLElement))) return;
         if (target !== doc.activeElement && !target.isContentEditable) target.style.outline = "";
       };
 
