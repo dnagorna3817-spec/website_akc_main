@@ -358,6 +358,23 @@ function ServiceArtwork({ variant }: { variant: string }) {
 }
 
 function AboutPage() {
+  const [cms, setCms] = useState<Record<string, string>>({})
+  const cmsText = (key: string, fallback: string) => cms[key] ?? fallback
+  useEffect(() => {
+    const cmsUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+    const cmsKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    if (cmsUrl && cmsKey) {
+      fetch(cmsUrl + "/rest/v1/cms_published?select=key,value", {
+        headers: { apikey: cmsKey, Authorization: "Bearer " + cmsKey },
+        cache: "no-store",
+      }).then(response => response.ok ? response.json() : [])
+        .then((rows: { key: string; value: string }[]) => {
+          const values: Record<string, string> = {}
+          rows.forEach(row => { values[row.key] = row.value })
+          setCms(values)
+        }).catch(() => {})
+    }
+  }, [])
   useEffect(() => {
     const elements = document.querySelectorAll<HTMLElement>("[data-enter]")
     const observer = new IntersectionObserver(
