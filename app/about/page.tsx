@@ -484,6 +484,7 @@ function AboutPage({ embedded = false }: { embedded?: boolean }) {
                       <li>{cmsText("about.services.outsourcing.item1", "Бухгалтерський аутсорсинг")}</li>
                       <li>{cmsText("about.services.outsourcing.item2", "Кадровий облік, ведення первинної документації")}</li>
                       <li>{cmsText("about.services.outsourcing.item3", "Підготовка та подання звітності")}</li>
+                      {cmsText("about.services.outsourcing.item4", "") && <li>{cmsText("about.services.outsourcing.item4", "")}</li>}
                     </ul>
                   ) : index === 2 ? (
                     <ul className="service__bullet-list">
