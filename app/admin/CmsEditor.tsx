@@ -47,6 +47,47 @@ const fields = [
   ["about.services.certification.item3", "Професійна сертифікація — пункт 3"],
   ["about.services.certification.item4", "Професійна сертифікація — пункт 4"],
 ] as const;
+const defaultContent: Record<string, string> = {
+  "industries.page.titleLine1": "РОЗУМІЄМО",
+  "industries.page.titleLine2": "КОНТЕКСТ БІЗНЕСУ.",
+  "industries.page.intro": "Рішення АКЦ враховують специфіку галузі, регулювання та бізнес-процесів.",
+  "industries.services.name": "ПОСЛУГИ",
+  "industries.services.heading": "Сфера послуг",
+  "industries.services.description": "Фінансовий контроль, облік і консультаційна підтримка сервісних компаній.",
+  "industries.medical.name": "МЕДИЦИНА",
+  "industries.medical.heading": "Медичний бізнес",
+  "industries.medical.description": "Підтримка медичних закладів з урахуванням галузевих вимог і процесів.",
+  "industries.retail.name": "РОЗДРІБНА ТОРГІВЛЯ",
+  "industries.retail.heading": "Роздрібна торгівля",
+  "industries.retail.description": "Контроль товарних операцій, обліку, звітності та фінансових ризиків.",
+  "industries.manufacturing.name": "ВИРОБНИЦТВО",
+  "industries.manufacturing.heading": "Виробництво",
+  "industries.manufacturing.description": "Аналіз витрат, виробничих процесів та управлінських рішень.",
+  "industries.agribusiness.name": "АГРОБІЗНЕС",
+  "industries.agribusiness.heading": "Агробізнес",
+  "industries.agribusiness.description": "Регуляторні вимоги, фінансовий контроль та супровід бізнес-процесів.",
+  "about.services.heading": "Наші напрями роботи",
+  "about.services.audit.title": "АУДИТ",
+  "about.services.audit.item1": "Аудит фінансової звітності",
+  "about.services.audit.item2": "Перевірка обліку та внутрішнього контролю",
+  "about.services.audit.item3": "Оцінка ризиків",
+  "about.services.audit.item4": "Рекомендації щодо покращення",
+  "about.services.outsourcing.title": "АУТСОРСИНГ",
+  "about.services.outsourcing.item1": "Бухгалтерський аутсорсинг",
+  "about.services.outsourcing.item2": "Кадровий облік, ведення первинної документації",
+  "about.services.outsourcing.item3": "Підготовка та подання звітності",
+  "about.services.outsourcing.item4": "",
+  "about.services.consulting.title": "КОНСАЛТИНГ",
+  "about.services.consulting.item1": "Бухгалтерський",
+  "about.services.consulting.item2": "Фінансовий",
+  "about.services.consulting.item3": "Податковий",
+  "about.services.consulting.item4": "Експертні консультації",
+  "about.services.certification.title": "ПРОФЕСІЙНА СЕРТИФІКАЦІЯ",
+  "about.services.certification.item1": "Оцінювання компетентностей",
+  "about.services.certification.item2": "Визнання результатів навчання",
+  "about.services.certification.item3": "Присвоєння/підтвердження професійних кваліфікацій",
+  "about.services.certification.item4": "Видача сертифікатів",
+};
 type Item = { key: string; value: string; draft: string | null };
 export default function CmsEditor() {
  const [email,setEmail]=useState(""); const [password,setPassword]=useState("");
@@ -104,7 +145,7 @@ export default function CmsEditor() {
    setUid(session.user.id);setToken(session.access_token);setItems(data||[]);setPassword("");
   }catch(err){setMessage(err instanceof Error?err.message:"Помилка входу");}finally{setBusy(false);}
  }
- function draftFor(k:string){return items.find(x=>x.key===k)?.draft??items.find(x=>x.key===k)?.value??"";}
+ function draftFor(k:string){return items.find(x=>x.key===k)?.draft??items.find(x=>x.key===k)?.value??defaultContent[k]??"";}
  function change(k:string,v:string){setItems(old=>old.some(x=>x.key===k)?old.map(x=>x.key===k?{...x,draft:v}:x):[...old,{key:k,value:"",draft:v}]);}
  async function save(k:string,publish:boolean,override?:string){setBusy(true);setMessage("");
   try {
