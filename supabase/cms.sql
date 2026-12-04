@@ -16,6 +16,10 @@ grant select on public.cms_admins to authenticated;
 grant select, insert, update on public.cms_content to authenticated;
 create or replace view public.cms_published as select key,value from public.cms_content;
 grant select on public.cms_published to anon,authenticated;
+drop policy if exists "CMS admins read own membership" on public.cms_admins;
+drop policy if exists "CMS admins read content" on public.cms_content;
+drop policy if exists "CMS admins insert content" on public.cms_content;
+drop policy if exists "CMS admins update content" on public.cms_content;
 create policy "CMS admins read own membership" on public.cms_admins
  for select to authenticated using (user_id=(select auth.uid()));
 create policy "CMS admins read content" on public.cms_content
