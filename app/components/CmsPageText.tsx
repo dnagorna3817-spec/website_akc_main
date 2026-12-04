@@ -11,7 +11,7 @@ const excludedSelector="nav,input,textarea,select,option,script,style,[contented
 export function cmsTextNodes(doc:Document,path:string){
  const root=doc.body;
  const nodes=Array.from(root.querySelectorAll<HTMLElement>(editableSelector));
- return nodes.filter(el=>!el.closest(excludedSelector)&&!el.querySelector(editableSelector)&&!!el.textContent?.trim()).map(el=>{
+ return nodes.filter(el=>!el.closest(excludedSelector)&&!el.querySelector(editableSelector)&&!el.querySelector("svg")&&!!el.textContent?.trim()).map(el=>{
   let key=el.dataset.cmsKey;
   if(!key){
    const parts:string[]=[];let n:Element|null=el;
