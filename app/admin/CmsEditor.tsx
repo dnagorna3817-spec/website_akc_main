@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
@@ -56,7 +56,7 @@ export default function CmsEditor() {
   if(!response.ok) throw new Error("Помилка CMS ("+response.status+"). Перевірте таблиці та права доступу Supabase.");
   const body=await response.text(); return body?JSON.parse(body):null;
  }
- async function signIn(e:React.FormEvent) {
+ async function signIn(e:FormEvent) {
   e.preventDefault(); setBusy(true); setMessage("");
   try {
    const response=await fetch(url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:anon,"Content-Type":"application/json"},body:JSON.stringify({email,password})});
