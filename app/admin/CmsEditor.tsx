@@ -7,7 +7,8 @@ import NewsEditor from "./NewsEditor";
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
 const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
 const fields = [
-  ["industries.page.title", "Галузі — головний заголовок"],
+  ["industries.page.titleLine1", "Галузі — заголовок, рядок 1"],
+  ["industries.page.titleLine2", "Галузі — заголовок, рядок 2"],
   ["industries.page.intro", "Галузі — вступний текст"],
   ["industries.services.name", "Галузі — назва «Послуги»"],
   ["industries.services.heading", "Галузі — заголовок «Послуги»"],
