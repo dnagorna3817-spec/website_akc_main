@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react"
+import { useEffect, type ReactNode } from "react"
 import "./about.css"
 
 const metrics = [
@@ -358,23 +358,6 @@ function ServiceArtwork({ variant }: { variant: string }) {
 }
 
 function AboutPage() {
-  const [cms, setCms] = useState<Record<string, string>>({})
-  const cmsText = (key: string, fallback: string) => cms[key] ?? fallback
-  useEffect(() => {
-    const cmsUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-    const cmsKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-    if (cmsUrl && cmsKey) {
-      fetch(cmsUrl + "/rest/v1/cms_published?select=key,value", {
-        headers: { apikey: cmsKey, Authorization: "Bearer " + cmsKey },
-        cache: "no-store",
-      }).then(response => response.ok ? response.json() : [])
-        .then((rows: { key: string; value: string }[]) => {
-          const values: Record<string, string> = {}
-          rows.forEach(row => { values[row.key] = row.value })
-          setCms(values)
-        }).catch(() => {})
-    }
-  }, [])
   useEffect(() => {
     const elements = document.querySelectorAll<HTMLElement>("[data-enter]")
     const observer = new IntersectionObserver(
@@ -465,41 +448,40 @@ function AboutPage() {
 
       <section className="services" aria-label="Наші послуги" data-enter>
         <div className="services__frame">
-          <h2 className="services__heading">Наші <span>{cmsText("about.services.heading", "напрями роботи")}</span></h2>
+          <h2 className="services__heading">Наші <span>напрями роботи</span></h2>
           <div className="services__grid">
             {services.map(([title, lineOne, lineTwo], index) => (
               <article className={`service service--${index + 1}`} key={title}>
                 <div className="service__glow service__glow--primary" aria-hidden="true" />
                 <div className="service__glow service__glow--secondary" aria-hidden="true" />
                 <div className="service__content">
-                  <h3>{cmsText(["about.services.audit.title","about.services.outsourcing.title","about.services.consulting.title","about.services.certification.title"][index], title)}</h3>
+                  <h3>{title}</h3>
                   {index === 0 ? (
                     <ul className="service__bullet-list">
-                      <li>{cmsText("about.services.audit.item1", "Аудит фінансової звітності")}</li>
-                      <li>{cmsText("about.services.audit.item2", "Перевірка обліку та внутрішнього контролю")}</li>
-                      <li>{cmsText("about.services.audit.item3", "Оцінка ризиків")}</li>
-                      <li>{cmsText("about.services.audit.item4", "Рекомендації щодо покращення")}</li>
+                      <li>Аудит фінансової звітності</li>
+                      <li>Перевірка обліку та внутрішнього контролю</li>
+                      <li>Оцінка ризиків</li>
+                      <li>Рекомендації щодо покращення</li>
                     </ul>
                   ) : index === 1 ? (
                     <ul className="service__bullet-list">
-                      <li>{cmsText("about.services.outsourcing.item1", "Бухгалтерський аутсорсинг")}</li>
-                      <li>{cmsText("about.services.outsourcing.item2", "Кадровий облік, ведення первинної документації")}</li>
-                      <li>{cmsText("about.services.outsourcing.item3", "Підготовка та подання звітності")}</li>
-                      {cmsText("about.services.outsourcing.item4", "") && <li>{cmsText("about.services.outsourcing.item4", "")}</li>}
+                      <li>Бухгалтерський аутсорсинг</li>
+                      <li>Кадровий облік, ведення первинної документації</li>
+                      <li>Підготовка та подання звітності</li>
                     </ul>
                   ) : index === 2 ? (
                     <ul className="service__bullet-list">
-                      <li>{cmsText("about.services.consulting.item1", "Бухгалтерський")}</li>
-                      <li>{cmsText("about.services.consulting.item2", "Фінансовий")}</li>
-                      <li>{cmsText("about.services.consulting.item3", "Податковий")}</li>
-                      <li>{cmsText("about.services.consulting.item4", "Експертні консультації")}</li>
+                      <li>Бухгалтерський</li>
+                      <li>Фінансовий</li>
+                      <li>Податковий</li>
+                      <li>Експертні консультації</li>
                     </ul>
                   ) : index === 3 ? (
                     <ul className="service__bullet-list">
-                      <li>{cmsText("about.services.certification.item1", "Оцінювання компетентностей")}</li>
-                      <li>{cmsText("about.services.certification.item2", "Визнання результатів навчання")}</li>
-                      <li>{cmsText("about.services.certification.item3", "Присвоєння/підтвердження професійних кваліфікацій")}</li>
-                      <li>{cmsText("about.services.certification.item4", "Видача сертифікатів")}</li>
+                      <li>Оцінювання компетентностей</li>
+                      <li>Визнання результатів навчання</li>
+                      <li>Присвоєння/підтвердження професійних кваліфікацій</li>
+                      <li>Видача сертифікатів</li>
                     </ul>
                   ) : (
                     <p>{lineOne}<br />{lineTwo}</p>
