@@ -56,6 +56,7 @@ export default function VisualEditor({ items, save }: {
         (el) =>
           !el.closest(excludedSelector) &&
           !el.querySelector(editableSelector) &&
+          !el.querySelector("svg") &&
           !!el.textContent?.trim(),
       );
 
